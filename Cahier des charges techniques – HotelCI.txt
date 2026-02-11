@@ -1,0 +1,105 @@
+Cahier des charges techniques – HotelCI
+1️⃣ Présentation générale
+Nom du projet : HotelCI
+ Objectif : Application mobile permettant aux utilisateurs de découvrir les hôtels en Côte d’Ivoire et aux hôtels de booster leur visibilité via un système de publicité interne et promotions de dernière minute.
+Plateformes ciblées :
+Android (MVP)
+iOS (future extension)
+Type d’application : Mobile (Flutter ou React Native recommandé pour cross-platform)
+
+2️⃣ Types d’utilisateurs
+Rôle
+Actions principales
+Utilisateur simple
+Rechercher hôtels par ville/GPS, filtrer par prix, équipements, consulter fiche hôtel, voir promotions dernière minute
+Hôtelier / gérant
+Créer et gérer hôtel, ajouter/modifier chambres et prix, payer pour boost journalier, proposer promotions dernière minute, consulter statistiques (vues, clics, boost), gérer historique de paiement
+
+Remarque : L’application redirige automatiquement l’utilisateur vers l’interface correspondant à son rôle après inscription/login.
+
+3️⃣ Fonctionnalités principales
+3.1 Inscription / Authentification
+S’inscrire via email / téléphone / OTP
+Choix du rôle : utilisateur simple ou hôtelier
+Connexion / mot de passe oublié / profil utilisateur
+3.2 Recherche et navigation
+Recherche par ville ou GPS
+Filtrage : prix, équipements, type de chambre
+Affichage des hôtels : liste ou carte (Google Maps ou OpenStreetMap)
+Affichage fiche hôtel : photos, chambres, équipements, localisation GPS
+Navigation / itinéraire vers l’hôtel
+3.3 Boost journalier (publicité interne)
+Paiement Mobile Money pour booster l’hôtel
+Boost actif 24h → classement recalculé chaque jour à minuit
+Score pour le classement : budget journalier payé
+UX : jauge / badge “Boost actif” → ne montre pas le budget des autres hôtels
+3.4 Promotions de dernière minute
+Hôtels peuvent créer promotions ponctuelles (ex : chambres vides aujourd’hui)
+Badge “Last Minute” visible sur écran dédié
+Option : commission 5–10% ou montant fixe par promotion
+Écran séparé des hôtels classiques
+3.5 Tableau de bord hôtelier
+Liste des hôtels gérés
+Statistiques : vues, clics, boost actif, promotions
+Historique des paiements et boosts
+Gestion des chambres et prix
+3.6 Monétisation et paiement
+Paiement via Mobile Money (Orange Money, MTN, Moov)
+Paiement boost journalier
+Paiement promotion dernière minute (commission ou montant fixe)
+Notification push / confirmation paiement
+
+4️⃣ Architecture technique
+4.1 Backend
+Langage recommandé : Node.js / Python / PHP Laravel
+Base de données : PostgreSQL / MySQL
+API RESTful pour communication avec l’app
+Gestion des paiements : intégration API Mobile Money
+Gestion des boosts et promotions : calcul quotidien automatique
+4.2 Frontend (Mobile)
+Framework : Flutter ou React Native
+Ecrans principaux :
+Inscription / Login
+Interface utilisateur simple (recherche, liste, fiche hôtel)
+Interface hôtelier (dashboard, boost, promotion)
+Écran promotions dernière minute
+Paiement et confirmation
+Carte / géolocalisation : Google Maps / OpenStreetMap
+4.3 Backend – logique métier
+Classement boost : recalcul quotidien à minuit
+Score = budget journalier payé
+Promotions dernière minute : ajout et visibilité sur écran dédié
+Notification push pour nouveaux boosts et promotions
+4.4 Notifications
+Push : paiement accepté, boost actif, promotion visible
+Email / SMS optionnel pour confirmation
+
+5️⃣ Sécurité
+Authentification sécurisée (JWT / OAuth2)
+Chiffrement des données sensibles (mot de passe, transactions)
+Validation des entrées côté client et serveur
+Sécurisation API Mobile Money
+
+6️⃣ UX / UI
+Interface simple et intuitive
+Écrans séparés :
+Recherche normale
+Promotions dernière minute
+Dashboard hôtelier
+Affichage clair des badges : Boost / Last Minute
+Indication du temps restant du boost
+
+7️⃣ Reporting et analytique
+Backend stocke :
+Paiements boost / promotions
+Vues et clics sur hôtel
+Classement journalier
+Tableau de bord hôtelier : graphiques simples
+
+8️⃣ Roadmap pour MVP
+Création compte / rôle utilisateur
+Interface recherche hôtels + fiche détaillée
+Ajout hôtels / chambres par l’hôtelier
+Boost journalier (paiement Mobile Money + classement)
+Promotions dernière minute (optionnel pour MVP2)
+Dashboard hôtelier avec statistiques
